@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri & Buku Kenangan</title>
+    <style>
+        /* --- Reset & Global Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #111827, #000);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Latar Belakang Efek Glow */
+        body::before {
+            content: "";
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: rgba(0, 229, 255, 0.33);
+            filter: blur(120px);
+            top: -100px;
+            left: -100px;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 0, 204, 0.2);
+            filter: blur(120px);
+            bottom: -100px;
+            right: -100px;
+            z-index: -1;
+        }
+
+        /* Scrollbar Costum */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #00e5ff;
+            border-radius: 20px;
+        }
+
+        /* --- Header --- */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        header h1 {
+            font-size: 40px;
+            background: linear-gradient(90deg, #00e5ff, #ffffff, #ff00cc);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        header p {
+            color: #bbb;
+            margin-top: 10px;
+        }
+
+        /* --- Layout Container --- */
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            margin: 40px 0 25px;
+        }
+
+        /* --- Grid Galeri --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        /* Kartu Foto & Video */
+        .photo-card, .video-card {
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(255, 255, 255, .15);
+            border-radius: 22px;
+            overflow: hidden;
+            backdrop-filter: blur(15px);
+            transition: .4s;
+        }
+
+        .photo-card:hover, .video-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.33);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .photo-card h3, .video-title {
+            padding: 18px;
+            text-align: center;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+            background: black;
+        }
+
+        /* --- Section Guestbook --- */
+        .guestbook {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(255, 255, 255, .15);
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            text-align: center;
+        }
+
+        .guestbook h2 {
+            margin-bottom: 10px;
+            font-size: 30px;
+        }
+
+        .guestbook p {
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .guestbook input,
+        .guestbook textarea {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, .12);
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .guestbook textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        .guestbook button {
+            margin-top: 10px;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            color: white;
+            background: linear-gradient(90deg, #00c6ff, #7b2ff7);
+            transition: .3s;
+        }
+
+        .guestbook button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #00c6ff;
+        }
+
+        /* Kolom Komentar / Pesan Tersimpan */
+        .pesan {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, .08);
+            border-radius: 15px;
+            text-align: left;
+        }
+
+        .pesan h4 {
+            color: #00e5ff;
+            margin-bottom: 8px;
+        }
+
+        .pesan small {
+            color: #aaa;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>✨ Kenangan Terindah ✨</h1>
+        <p>Setiap foto dan video menyimpan cerita yang tak terlupakan.</p>
+    </header>
+
+    <main class="container">
+        <!-- Galeri Foto -->
+        <section>
+            <h2 class="section-title">📸 Galeri Foto</h2>
+            <div class="gallery">
+                <div class="photo-card">
+                    <img src="1.png" alt="Kenangan Foto 1">
+                    <h3>Kenangan Foto 1</h3>
+                </div>
+                <div class="photo-card">
+                    <img src="2.png" alt="Kenangan Foto 2">
+                    <h3>Kenangan Foto 2</h3>
+                </div>
+                <div class="photo-card">
+                    <img src="3.png" alt="Kenangan Foto 3">
+                    <h3>Kenangan Foto 3</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galeri Video -->
+        <section>
+            <h2 class="section-title">🎬 Video Kenangan</h2>
+            <div class="gallery">
+                <div class="video-card">
+                    <video controls>
+                        <source src="kenangan 1.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-title">Kenangan 1</div>
+                </div>
+                <div class="video-card">
+                    <video controls>
+                        <source src="kenangan 2.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-title">Kenangan 2</div>
+                </div>
+                <div class="video-card">
+                    <video controls>
+                        <source src="kenangan 3.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-title">Kenangan 3</div>
+                </div>
+                <div class="video-card">
+                    <video controls>
+                        <source src="kenangan 4.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-title">Kenangan 4</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Buku Tamu / Guestbook -->
+        <section class="guestbook">
+            <h2>📝 Buku Kenangan</h2>
+            <p>Tinggalkan pesan terbaikmu di sini ❤️</p>
+
+            <input type="text" id="nama" placeholder="Nama">
+            <textarea id="pesan" placeholder="Tulis pesan kenangan..."></textarea>
+
+            <button onclick="kirimPesan()">Kirim Pesan</button>
+
+            <div id="daftarPesan"></div>
+        </section>
+    </main>
+
+    <footer>
+        ❤️ Dibuat untuk menyimpan momen-momen terbaik.
+    </footer>
+
+    <script>
+        const daftar = document.getElementById("daftarPesan");
+
+        // Fungsi enkripsi karakter HTML untuk mencegah serangan XSS
+        function escapeHTML(text) {
+            const div = document.createElement('div');
+            div.innerText = text;
+            return div.innerHTML;
+        }
+
+        function tampilkanPesan() {
+            daftar.innerHTML = "";
+            let data = JSON.parse(localStorage.getItem("guestbook")) || [];
+            let htmlContent = "";
+
+            // Menyalin array agar data asli tidak terbalik secara permanen di localStorage
+            data.slice().reverse().forEach(item => {
+                const namaAman = escapeHTML(item.nama);
+                const pesanAman = escapeHTML(item.pesan);
+
+                htmlContent += `
+                <div class="pesan">
+                    <h4>${namaAman}</h4>
+                    <p>${pesanAman}</p>
+                    <small>${item.waktu}</small>
+                </div>`;
+            });
+
+            daftar.innerHTML = htmlContent;
+        }
+
+        function kirimPesan() {
+            let nama = document.getElementById("nama").value.trim();
+            let pesan = document.getElementById("pesan").value.trim();
+
+            if (nama === "" || pesan === "") {
+                alert("Silakan isi nama dan pesan.");
+                return;
+            }
+
+            let data = JSON.parse(localStorage.getItem("guestbook")) || [];
+
+            data.push({
+                nama: nama,
+                pesan: pesan,
+                waktu: new Date().toLocaleString("id-ID")
+            });
+
+            localStorage.setItem("guestbook", JSON.stringify(data));
+
+            document.getElementById("nama").value = "";
+            document.getElementById("pesan").value = "";
+
+            tampilkanPesan();
+        }
+
+        // Jalankan fungsi saat halaman pertama kali dimuat
+        tampilkanPesan();
+    </script>
+</body>
+</html>
